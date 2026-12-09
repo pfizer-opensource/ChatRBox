@@ -42,9 +42,9 @@ You should fork this repository and submit a pull-request.
 
 ## Developers
 
-Richard Virgen-Slane Ph.D.
-
 Abigail Barnett
+
+Richard Virgen-Slane Ph.D.
 
 <br>
 
