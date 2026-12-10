@@ -1,5 +1,5 @@
 Version: 0.3.1
- - Increased minimum required ellmer version to 0.5.2
+ - Increased minimum required ellmer version to 0.5.1
 
 Version: 0.3.0
  - Added ability to interpolate tool function package documentation into system prompt
