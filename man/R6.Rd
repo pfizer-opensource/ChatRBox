@@ -52,30 +52,31 @@ The default \code{prompt_template} instructs AI parameter extraction for the mos
 }
 \concept{ChatRBox}
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{chat}}{(`any`)\cr}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{chat}}{(`any`)\cr}
 
-\item{\code{chat_object}}{(`ChatRBox_obj`)\cr
+    \item{\code{chat_object}}{(`ChatRBox_obj`)\cr
 S7 object storing tools/services and environments for the chat session.}
-}
-\if{html}{\out{</div>}}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-ChatRBox-new}{\code{ChatRBox$new()}}
-\item \href{#method-ChatRBox-talk}{\code{ChatRBox$talk()}}
-\item \href{#method-ChatRBox-clone}{\code{ChatRBox$clone()}}
-}
+  \itemize{
+    \item \href{#method-ChatRBox-initialize}{\code{ChatRBox$new()}}
+    \item \href{#method-ChatRBox-talk}{\code{ChatRBox$talk()}}
+    \item \href{#method-ChatRBox-clone}{\code{ChatRBox$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ChatRBox-new"></a>}}
-\if{latex}{\out{\hypertarget{method-ChatRBox-new}{}}}
-\subsection{Method \code{new()}}{
-Initializes a new ChatRBox session using the provided parameters.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ChatRBox$new(
+\if{html}{\out{<a id="method-ChatRBox-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-ChatRBox-initialize}{}}}
+\subsection{\code{ChatRBox$new()}}{
+  Initializes a new ChatRBox session using the provided parameters.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ChatRBox$new(
   ai_provider,
   services_list = list(),
   tools_list = list(),
@@ -96,119 +97,104 @@ Initializes a new ChatRBox session using the provided parameters.
   httr2_config = list(),
   config_env = NULL,
   ...
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{ai_provider}}{(`function`)\cr
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{ai_provider}}{(`function`)\cr
 Function of chosen AI provider. Required.}
-
-\item{\code{services_list}}{(`list()`)\cr
+      \item{\code{services_list}}{(`list()`)\cr
 Named list of API root URLs (without trailing slashes). Defaults to empty list.}
-
-\item{\code{tools_list}}{(`list()`)\cr
+      \item{\code{tools_list}}{(`list()`)\cr
 Named list of tool functions. Defaults to empty list.}
-
-\item{\code{openapi_list}}{(`list()`)\cr
+      \item{\code{openapi_list}}{(`list()`)\cr
 Named list of OpenAPI JSON schemas. Each value may be an OpenAPI JSON URL (character string), a pre-parsed OpenAPI schema list (as produced by \pkg{jsonlite}), or a \code{list(spec = <parsed schema>, base_url = "https://host")} pairing a pre-parsed schema with its base host. The \code{base_url} form is required when a pre-parsed schema's \code{servers[[1]].url} is relative or empty; a bare parsed list only works when that server URL is already absolute. Defaults to empty list.}
-
-\item{\code{data_list}}{(`list()`)\cr
+      \item{\code{data_list}}{(`list()`)\cr
 Named list of data frames. Defaults to empty list.}
-
-\item{\code{tools_env}}{(`environment()`)\cr
+      \item{\code{tools_env}}{(`environment()`)\cr
 Environment to which tool functions are added. Defaults to \code{NULL} (creates a new environment).}
-
-\item{\code{data_env}}{(`environment()`)\cr
+      \item{\code{data_env}}{(`environment()`)\cr
 Environment to which data frames are added. Defaults to \code{NULL} (creates a new environment).}
-
-\item{\code{object_env}}{(`environment()`)\cr
+      \item{\code{object_env}}{(`environment()`)\cr
 Environment in which past API service/tool outputs are stored as named R objects of any type, used to resolve chained API calls and to inform the AI prompt via \code{past_outputs}. Defaults to \code{NULL} (creates a new environment).}
-
-\item{\code{tool_docs}}{(`logical(1)`)\cr
+      \item{\code{tool_docs}}{(`logical(1)`)\cr
 Whether to interpolate rendered tool documentation into the prompt via \code{\link{build_tool_docs}}. Defaults to \code{FALSE}.}
-
-\item{\code{include_examples}}{(`logical(1)`)\cr
+      \item{\code{include_examples}}{(`logical(1)`)\cr
 Whether retained tool documentation includes the \code{\\examples} section. Only relevant when \code{tool_docs = TRUE}. Defaults to \code{FALSE}.}
-
-\item{\code{prompt_template}}{(`character(1)`)\cr
+      \item{\code{prompt_template}}{(`character(1)`)\cr
 Prompt template for the AI, for parameter extraction and user interaction. Defaults to the ChatRBox conversational template.}
-
-\item{\code{summary_list}}{(`list()`)\cr
+      \item{\code{summary_list}}{(`list()`)\cr
 Optional named list of instructions for AI-enabled summaries, assigned to specific services via name matching. Prompting may be provided via character strings or a Markdown file. Defaults to empty list.}
-
-\item{\code{final_summary_prompt}}{(`character(1)`)\cr
+      \item{\code{final_summary_prompt}}{(`character(1)`)\cr
 Single synthesis instruction steering \code{summarize = "final"}, as opposed to the per-service \code{summary_list} used by \code{summarize = TRUE}. Supplied as a literal string or the path to a Markdown file, resolved identically to \code{prompt_template}. Defaults to empty string.}
-
-\item{\code{token_service}}{(`list()`)\cr
+      \item{\code{token_service}}{(`list()`)\cr
 Optional named list of API tokens for \code{services_list}. Defaults to empty list.}
-
-\item{\code{header_service}}{(`list()`)\cr
+      \item{\code{header_service}}{(`list()`)\cr
 Optional named list of API authorization headers for \code{services_list}. Defaults to empty list.}
-
-\item{\code{token_openapi}}{(`list()`)\cr
+      \item{\code{token_openapi}}{(`list()`)\cr
 Optional named list of API tokens for \code{openapi_list}. Defaults to empty list.}
-
-\item{\code{header_openapi}}{(`list()`)\cr
+      \item{\code{header_openapi}}{(`list()`)\cr
 Optional named list of API authorization headers for \code{openapi_list}. Defaults to empty list.}
-
-\item{\code{httr2_config}}{(`list()`)\cr
+      \item{\code{httr2_config}}{(`list()`)\cr
 Optional named list of request options that override default configurations. Defaults to empty list, resulting in the default \code{timeout}, \code{retry} and \code{verbose} settings. These only relate to services provided via \code{openapi_list}.}
-
-\item{\code{config_env}}{(`environment()`)\cr
+      \item{\code{config_env}}{(`environment()`)\cr
 Optional environment caching the normalized \code{httr2_config} so it is shared by all generated client functions. Defaults to NULL, in which case it is created internally.}
-
-\item{\code{...}}{(any)\cr
+      \item{\code{...}}{(any)\cr
 Additional named arguments passed on to \code{ai_provider}.}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-(`ChatRBox`)\cr
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    (`ChatRBox`)\cr
   An \code{R6} object of class \code{ChatRBox}.
+  }
 }
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-ChatRBox-talk"></a>}}
 \if{latex}{\out{\hypertarget{method-ChatRBox-talk}{}}}
-\subsection{Method \code{talk()}}{
-Sends a user question to the chatbot and returns the AI's response and any applicable tool/API output.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ChatRBox$talk(input, summarize = FALSE)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{input}}{(`character(1)`)\cr
+\subsection{\code{ChatRBox$talk()}}{
+  Sends a user question to the chatbot and returns the AI's response and any applicable tool/API output.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ChatRBox$talk(input, summarize = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{input}}{(`character(1)`)\cr
 User question to send to the chatbot.}
-
-\item{\code{summarize}}{(scalar logical or character)\cr
+      \item{\code{summarize}}{(scalar logical or character)\cr
 Controls the post-processing synthesis mode for service/tool outputs. This parameter may be a logical, whereby \code{TRUE} appends a per-output AI summary to every result via \code{\link{llm_followup_summary}}, or a character string. When \code{summarize = TRUE} for multiple service calls, summaries will be returned in a named list, optionally informed by per-service summarization prompts applied positionally from \code{summary_list}. Setting \code{summarize} to \code{final} as a character string rather produces a single answer to user questions by synthesizing the outputs of all services called during a given turn. Hence, raw outputs are not surfaced by default but remain stored in \code{obj_env} for memory, chaining or display upon user request. This summarization mode is most representative of mainstream chatbots as LLM responses are curated across a range of information, enabling greater interpretation of service outputs.}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-(`any`)\cr
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    (`any`)\cr
   The AI's dialogue response and tool/API service output, if applicable. When \code{summarize = "final"}, a single length-one character answer is returned: the holistic synthesized answer when available, otherwise the display-resolved base dialogue. In \code{final} mode the return value always carries a \code{"display"} attribute that is either \code{NULL} or a normalized render intent \code{list(show, how)}, so a downstream consumer reads the intent from exactly one place on every final-mode turn (see \code{\link{resolve_display}}).
+  }
 }
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-ChatRBox-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-ChatRBox-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{ChatRBox$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{ChatRBox$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ChatRBox$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

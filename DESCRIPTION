@@ -1,6 +1,6 @@
 Package: ChatRBox
 Title: Your Chatbot Development Toolkit
-Version: 0.3.0
+Version: 0.3.1
 Authors@R: 
     c(
       person("Abigail", "Barnett", email = "Abigail.Barnett@pfizer.com", role = c("aut", "cre"), comment = c(ORCID = "0009-0009-1441-4929")),
@@ -37,12 +37,12 @@ Imports:
 Suggests:
   config,
   dplyr,
-  ellmer (>= 0.4.0),
+  ellmer (>= 0.5.1),
   ggplot2,
   mockery,
   pkgdown,
   testthat (>= 3.0.0),
   webfakes,
   withr
-RoxygenNote: 7.3.3
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2

@@ -16,10 +16,10 @@ These objects are imported from other packages. Follow the links
 below to see their documentation.
 
 \describe{
-  \item{magrittr}{\code{\link[magrittr:pipe]{\%>\%}}}
+  \item{magrittr}{\code{\link[magrittr:\%>\%]{\%>\%}}}
 
-  \item{png}{\code{\link[png]{readPNG}}, \code{\link[png]{writePNG}}}
+  \item{png}{\code{\link[png:readPNG]{readPNG()}}, \code{\link[png:writePNG]{writePNG()}}}
 
-  \item{rlang}{\code{\link[rlang:dot-data]{.data}}, \code{\link[rlang:dot-data]{.env}}, \code{\link[rlang]{eval_tidy}}}
+  \item{rlang}{\code{\link[rlang:.data]{.data}}, \code{\link[rlang:.env]{.env}}, \code{\link[rlang:eval_tidy]{eval_tidy()}}}
 }}
 
